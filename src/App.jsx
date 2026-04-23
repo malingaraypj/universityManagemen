@@ -1,11 +1,12 @@
 import { createBrowserRouter, RouterProvider } from "react-router-dom";
 import LandingPage from "./pages/StudentDashBoard";
 import NavigationBar from "./components/NavigationBar";
-import StudentDetails from "./pages/StudentDetails";
+import StudentDetails , {loader as studentDetailsLoader} from "./pages/StudentDetails";
 import StudentDashBoard from "./pages/StudentDashBoard";
 import NavigationComponent from "./components/NavigationComponent";
 import EnrollmentDashBoard from "./pages/EnrollmentDashBoard";
 import CounterPage from "./pages/CounterPage";
+import AnimationPage from "./pages/AnimationPage";
 
 export default function App() {
   const router = createBrowserRouter([
@@ -19,7 +20,8 @@ export default function App() {
         },
         {
           path: 'studentDetails/:studentId',
-          element:<StudentDetails />
+          element:<StudentDetails />,
+          loader: studentDetailsLoader
         },
         {
           path:'enrollmentDashboard',
@@ -28,6 +30,10 @@ export default function App() {
         {
           path:'counter',
           element:<CounterPage />
+        },
+        {
+          path:'animation',
+          element:<AnimationPage />
         }
       ]
     },
